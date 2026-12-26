@@ -8,12 +8,13 @@
         <vm:MainViewModel />
     </Design.DataContext>
 
-    <TabControl FontSize="12" Padding="0">
+    <TabControl>
         <!-- Вкладка 1: Квесты -->
-        <TabItem Header="Квесты" Padding="6,4">
-            <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-                <StackPanel Spacing="6" Margin="6" HorizontalAlignment="Left" Width="200">
-                    <TextBlock Text="Квесты" FontSize="16"/>
+        <TabItem Header="Квесты">
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                          VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="8" Margin="8" HorizontalAlignment="Left" MaxWidth="300">
+                    <TextBlock Text="Квесты" FontSize="20" TextWrapping="Wrap"/>
                     <TextBlock Text="Название:"/>
                     <TextBox x:Name="QuestTitleBox" MinHeight="40"/>
                     <TextBlock Text="Страх (1–5):"/>
@@ -43,10 +44,11 @@
         </TabItem>
 
         <!-- Вкладка 2: Команды -->
-        <TabItem Header="Команды" Padding="6,4">
-            <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-                <StackPanel Spacing="6" Margin="6" HorizontalAlignment="Left" Width="200">
-                    <TextBlock Text="Команды" FontSize="16"/>
+        <TabItem Header="Команды">
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                          VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="8" Margin="8" HorizontalAlignment="Left" MaxWidth="300">
+                    <TextBlock Text="Команды" FontSize="20" TextWrapping="Wrap"/>
                     <TextBlock Text="Капитан:"/>
                     <TextBox x:Name="TeamCaptainBox" MinHeight="40"/>
                     <TextBlock Text="Телефон:"/>
@@ -59,7 +61,7 @@
                     <Button x:Name="DeleteTeamBtn" Content="Удалить" Click="DeleteTeam_Click" MinHeight="40"/>
                     <TextBlock x:Name="TeamsMessageText" TextWrapping="Wrap"/>
                     <TextBlock Text="Список команд:"/>
-                    <ListBox x:Name="TeamsList" MaxHeight="150" SelectionChanged="TeamsList_SelectionChanged">
+                    <ListBox x:Name="TeamsList" MaxHeight="160" SelectionChanged="TeamsList_SelectionChanged">
                         <ListBox.ItemTemplate>
                             <DataTemplate x:DataType="data:Team">
                                 <StackPanel Spacing="2">
@@ -70,7 +72,7 @@
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
-                    <TextBlock Text="Сеансы команды:"/>
+                    <TextBlock Text="Сеансы выбранной команды:"/>
                     <ListBox x:Name="TeamSessionsList" MaxHeight="120">
                         <ListBox.ItemTemplate>
                             <DataTemplate x:DataType="data:Session">
@@ -88,16 +90,17 @@
         </TabItem>
 
         <!-- Вкладка 3: Сеансы -->
-        <TabItem Header="Сеансы" Padding="6,4">
-            <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-                <StackPanel Spacing="6" Margin="6" HorizontalAlignment="Left" Width="200">
-                    <TextBlock Text="Сеансы" FontSize="16"/>
+        <TabItem Header="Сеансы">
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                          VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="8" Margin="8" HorizontalAlignment="Left" MaxWidth="300">
+                    <TextBlock Text="Сеансы" FontSize="20" TextWrapping="Wrap"/>
                     <TextBlock Text="Квест:"/>
-                    <ComboBox x:Name="SessionQuestCombo" MinHeight="40"/>
+                    <ComboBox x:Name="SessionQuestCombo" MinHeight="40" HorizontalAlignment="Stretch"/>
                     <TextBlock Text="Команда:"/>
-                    <ComboBox x:Name="SessionTeamCombo" MinHeight="40"/>
+                    <ComboBox x:Name="SessionTeamCombo" MinHeight="40" HorizontalAlignment="Stretch"/>
                     <TextBlock Text="Дата:"/>
-                    <CalendarDatePicker x:Name="SessionDatePicker" MinHeight="40"/>
+                    <CalendarDatePicker x:Name="SessionDatePicker" MinHeight="40" HorizontalAlignment="Stretch"/>
                     <TextBlock Text="Цена (руб):"/>
                     <TextBox x:Name="SessionPriceBox" MinHeight="40"/>
                     <CheckBox x:Name="SessionCompletedCheck" Content="Завершён" MinHeight="40"/>
@@ -106,7 +109,7 @@
                     <Button x:Name="DeleteSessionBtn" Content="Удалить" Click="DeleteSession_Click" MinHeight="40"/>
                     <TextBlock x:Name="SessionsMessageText" TextWrapping="Wrap"/>
                     <TextBlock Text="Все сеансы:"/>
-                    <ListBox x:Name="SessionsList" MaxHeight="180" SelectionChanged="SessionsList_SelectionChanged">
+                    <ListBox x:Name="SessionsList" MaxHeight="160" SelectionChanged="SessionsList_SelectionChanged">
                         <ListBox.ItemTemplate>
                             <DataTemplate x:DataType="data:Session">
                                 <StackPanel Spacing="2">
