@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:VeronikaApp.ViewModels"
+             xmlns:data="using:QuestHouse.Data"
              x:Class="VeronikaApp.Views.MainView"
              x:DataType="vm:MainViewModel">
     <Design.DataContext>
@@ -8,27 +9,118 @@
     </Design.DataContext>
 
     <TabControl>
+        <!-- Вкладка 1: Квесты -->
         <TabItem Header="Квесты">
-            <Grid RowDefinitions="Auto,*" Margin="8">
-                <TextBlock Grid.Row="0" Text="Квесты QuestHouse" FontSize="20" Margin="0,0,0,8"/>
-                <ListBox Grid.Row="1" x:Name="QuestsList"/>
-            </Grid>
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="8" Margin="10" HorizontalAlignment="Left" Width="300">
+                    <TextBlock Text="Квесты QuestHouse" FontSize="20" TextWrapping="Wrap"/>
+                    <TextBlock Text="Название:"/>
+                    <TextBox x:Name="QuestTitleBox" MinHeight="40"/>
+                    <TextBlock Text="Уровень страха (1–5):"/>
+                    <TextBox x:Name="QuestFearBox" MinHeight="40"/>
+                    <TextBlock Text="Длительность (мин):"/>
+                    <TextBox x:Name="QuestDurationBox" MinHeight="40"/>
+                    <CheckBox x:Name="QuestActiveCheck" Content="Активен" MinHeight="40"/>
+                    <Button x:Name="AddQuestBtn" Content="Добавить" Click="AddQuest_Click" MinHeight="40"/>
+                    <Button x:Name="SaveQuestBtn" Content="Сохранить" Click="SaveQuest_Click" MinHeight="40"/>
+                    <Button x:Name="DeleteQuestBtn" Content="Удалить" Click="DeleteQuest_Click" MinHeight="40"/>
+                    <TextBlock x:Name="QuestsMessageText" TextWrapping="Wrap"/>
+                    <TextBlock Text="Список квестов:"/>
+                    <ListBox x:Name="QuestsList" MaxHeight="220" SelectionChanged="QuestsList_SelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="data:Quest">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="{Binding Title}" FontWeight="Bold" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding FearLevel, StringFormat='Страх: {0}'}" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding DurationMinutes, StringFormat='Длительность: {0} мин'}" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding IsActive, StringFormat='Активен: {0}'}" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </ScrollViewer>
         </TabItem>
 
+        <!-- Вкладка 2: Команды -->
         <TabItem Header="Команды">
-            <Grid RowDefinitions="Auto,*,Auto,*" Margin="8">
-                <TextBlock Grid.Row="0" Text="Команды" FontSize="20" Margin="0,0,0,8"/>
-                <ListBox Grid.Row="1" x:Name="TeamsList" SelectionChanged="TeamsList_SelectionChanged"/>
-                <TextBlock Grid.Row="2" Text="Сеансы выбранной команды" FontSize="16" Margin="0,12,0,8"/>
-                <ListBox Grid.Row="3" x:Name="TeamSessionsList"/>
-            </Grid>
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="8" Margin="10" HorizontalAlignment="Left" Width="300">
+                    <TextBlock Text="Команды" FontSize="20" TextWrapping="Wrap"/>
+                    <TextBlock Text="Капитан:"/>
+                    <TextBox x:Name="TeamCaptainBox" MinHeight="40"/>
+                    <TextBlock Text="Телефон (необязательно):"/>
+                    <TextBox x:Name="TeamPhoneBox" MinHeight="40"/>
+                    <TextBlock Text="Количество участников:"/>
+                    <TextBox x:Name="TeamMembersBox" MinHeight="40"/>
+                    <CheckBox x:Name="TeamVeteranCheck" Content="Бывалые" MinHeight="40"/>
+                    <Button x:Name="AddTeamBtn" Content="Добавить" Click="AddTeam_Click" MinHeight="40"/>
+                    <Button x:Name="SaveTeamBtn" Content="Сохранить" Click="SaveTeam_Click" MinHeight="40"/>
+                    <Button x:Name="DeleteTeamBtn" Content="Удалить" Click="DeleteTeam_Click" MinHeight="40"/>
+                    <TextBlock x:Name="TeamsMessageText" TextWrapping="Wrap"/>
+                    <TextBlock Text="Список команд:"/>
+                    <ListBox x:Name="TeamsList" MaxHeight="200" SelectionChanged="TeamsList_SelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="data:Team">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="{Binding CaptainName}" FontWeight="Bold" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding MembersCount, StringFormat='Участников: {0}'}" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding Phone, StringFormat='Телефон: {0}'}" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <TextBlock Text="Сеансы выбранной команды:"/>
+                    <ListBox x:Name="TeamSessionsList" MaxHeight="150">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="data:Session">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="{Binding Quest.Title, StringFormat='Квест: {0}'}" FontWeight="Bold" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding Team.CaptainName, StringFormat='Команда: {0}'}" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding StartDate, StringFormat='Дата: {0:dd.MM.yyyy}'}" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding TotalPrice, StringFormat='Стоимость: {0} руб.'}" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </ScrollViewer>
         </TabItem>
 
+        <!-- Вкладка 3: Сеансы -->
         <TabItem Header="Сеансы">
-            <Grid RowDefinitions="Auto,*" Margin="8">
-                <TextBlock Grid.Row="0" Text="Все сеансы" FontSize="20" Margin="0,0,0,8"/>
-                <ListBox Grid.Row="1" x:Name="SessionsList"/>
-            </Grid>
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="8" Margin="10" HorizontalAlignment="Left" Width="300">
+                    <TextBlock Text="Сеансы" FontSize="20" TextWrapping="Wrap"/>
+                    <TextBlock Text="Квест:"/>
+                    <ComboBox x:Name="SessionQuestCombo" MinHeight="40"/>
+                    <TextBlock Text="Команда:"/>
+                    <ComboBox x:Name="SessionTeamCombo" MinHeight="40"/>
+                    <TextBlock Text="Дата начала:"/>
+                    <CalendarDatePicker x:Name="SessionDatePicker" MinHeight="40"/>
+                    <TextBlock Text="Стоимость (руб):"/>
+                    <TextBox x:Name="SessionPriceBox" MinHeight="40"/>
+                    <CheckBox x:Name="SessionCompletedCheck" Content="Завершён" MinHeight="40"/>
+                    <Button x:Name="AddSessionBtn" Content="Добавить" Click="AddSession_Click" MinHeight="40"/>
+                    <Button x:Name="SaveSessionBtn" Content="Сохранить" Click="SaveSession_Click" MinHeight="40"/>
+                    <Button x:Name="DeleteSessionBtn" Content="Удалить" Click="DeleteSession_Click" MinHeight="40"/>
+                    <TextBlock x:Name="SessionsMessageText" TextWrapping="Wrap"/>
+                    <TextBlock Text="Все сеансы:"/>
+                    <ListBox x:Name="SessionsList" MaxHeight="220" SelectionChanged="SessionsList_SelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="data:Session">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="{Binding Quest.Title, StringFormat='Квест: {0}'}" FontWeight="Bold" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding Team.CaptainName, StringFormat='Команда: {0}'}" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding StartDate, StringFormat='Дата: {0:dd.MM.yyyy}'}" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding TotalPrice, StringFormat='Стоимость: {0} руб.'}" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding IsCompleted, StringFormat='Завершён: {0}'}" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </ScrollViewer>
         </TabItem>
     </TabControl>
 </UserControl>
