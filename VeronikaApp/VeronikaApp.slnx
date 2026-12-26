@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="VeronikaApp.Android/VeronikaApp.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="VeronikaApp.Desktop/VeronikaApp.Desktop.csproj" />
+  <Project Path="VeronikaApp/VeronikaApp.csproj" />
+</Solution>
