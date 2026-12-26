@@ -6,7 +6,7 @@ using Avalonia.Android;
 namespace VeronikaApp.Android;
 
 [Activity(
-    Label = "VeronikaApp.Android",
+    Label = "QuestHouse",
     Theme = "@style/MyTheme.NoActionBar",
     Icon = "@drawable/icon",
     MainLauncher = true,
