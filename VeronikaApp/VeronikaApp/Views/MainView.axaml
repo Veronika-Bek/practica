@@ -1,18 +1,34 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:VeronikaApp.ViewModels"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="VeronikaApp.Views.MainView"
              x:DataType="vm:MainViewModel">
     <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
         <vm:MainViewModel />
     </Design.DataContext>
 
-    <TextBox Text="{Binding Greeting}"
-             HorizontalAlignment="Center"
-             VerticalAlignment="Center" />
+    <TabControl>
+        <TabItem Header="Квесты">
+            <Grid RowDefinitions="Auto,*" Margin="8">
+                <TextBlock Grid.Row="0" Text="Квесты QuestHouse" FontSize="20" Margin="0,0,0,8"/>
+                <ListBox Grid.Row="1" x:Name="QuestsList"/>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="Команды">
+            <Grid RowDefinitions="Auto,*,Auto,*" Margin="8">
+                <TextBlock Grid.Row="0" Text="Команды" FontSize="20" Margin="0,0,0,8"/>
+                <ListBox Grid.Row="1" x:Name="TeamsList" SelectionChanged="TeamsList_SelectionChanged"/>
+                <TextBlock Grid.Row="2" Text="Сеансы выбранной команды" FontSize="16" Margin="0,12,0,8"/>
+                <ListBox Grid.Row="3" x:Name="TeamSessionsList"/>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="Сеансы">
+            <Grid RowDefinitions="Auto,*" Margin="8">
+                <TextBlock Grid.Row="0" Text="Все сеансы" FontSize="20" Margin="0,0,0,8"/>
+                <ListBox Grid.Row="1" x:Name="SessionsList"/>
+            </Grid>
+        </TabItem>
+    </TabControl>
 </UserControl>
