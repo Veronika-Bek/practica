@@ -1,4 +1,6 @@
 <Solution>
+  <Project Path="QuestHouse.ConsoleApp/QuestHouse.ConsoleApp.csproj" />
+  <Project Path="QuestHouse.Data/QuestHouse.Data.csproj" />
   <Project Path="VeronikaApp.Android/VeronikaApp.Android.csproj">
     <Deploy />
   </Project>
